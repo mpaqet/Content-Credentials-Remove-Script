@@ -1,0 +1,59 @@
+REMOVE CONTENT CREDENTIALS — Finder Quick Action
+
+COMPATIBILITY
+Universal binary: Intel and Apple silicon. Built with a macOS 13 minimum.
+Tested on Apple silicon/macOS 26; Intel and macOS 13-15 have not been run-tested.
+No Homebrew, Python, FFmpeg, or network connection needed.
+
+INSTALL (no administrator password required)
+1. Unzip this package.
+2. In Finder, choose Go > Go to Folder (Command-Shift-G).
+3. Enter ~/Library/Services/ and press Return.
+   If the folder does not exist, go to ~/Library/ and create a Services folder.
+4. Copy "Remove Content Credentials.workflow" into that folder.
+   Keep the name exactly as supplied; copy the whole bundle, not its contents.
+5. Right-click an JPG, JPEG, MP4, MOV, M4V, or M4A file and choose
+   "Remove Content Credentials" (possibly under Services or Quick Actions).
+   If missing, log out and back in to refresh Finder's Services menu.
+
+USE
+Select one or several files. Each cleaned copy is saved beside its original as
+"filename - no credentials.ext". Existing files are never overwritten.
+If no embedded C2PA credentials are found, no copy is created.
+The original stays intact. Completion or errors appear in a dialog.
+
+WHAT IT REMOVES
+Recognized embedded C2PA credential containers, including nested ingredient
+manifests and all issuers, not only ElevenLabs. For video/audio, it zeroes their
+contents and changes them to equal-sized empty "free" boxes, preserving sample
+offsets. For JPEG, it removes only C2PA APP11/JUMBF segments and continuations.
+JPEG image data, unrelated EXIF, XMP, and colour profiles remain unchanged.
+There is no re-encoding or image recompression.
+This does not remove audiovisual watermarks, remote records, sidecars, or
+unrelated metadata. Unsupported formats are rejected.
+The entire file is read into memory, so large videos need adequate free RAM.
+
+DOWNLOAD SECURITY
+This is a custom, locally built tool. It has an ad-hoc signature, not an Apple
+Developer ID signature or notarization. macOS or workplace policy may block
+it after downloading. If that happens, consult your IT team or Apple's guide:
+https://support.apple.com/en-us/102445
+For distribution without these warnings, the publisher needs Developer ID
+signing and Apple notarization. Source code is included for review/building.
+
+UNINSTALL
+Move ~/Library/Services/Remove Content Credentials.workflow to Trash.
+
+BUILD FROM SOURCE (Apple Command Line Tools required)
+swiftc -O RemoveCredentials.swift -o remove-content-credentials
+Replace the helper inside the workflow at Contents/Resources/ with your build.
+
+FORMAT SPECIFICATION
+https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html
+
+JPEG VERIFICATION (v1.1)
+jpeg-verification.json records 14 JPEG cases, including fragmented manifests,
+multiple stores, progressive scans, malformed input, and unrelated JUMBF.
+Eight native ImageIO decode comparisons passed with identical pixels. Tests
+use generated JPEGs with C2PA-shaped metadata, not signed-manifest validation.
+A video regression against the prior build also passed.

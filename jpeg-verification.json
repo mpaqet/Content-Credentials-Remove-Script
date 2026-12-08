@@ -1,0 +1,22 @@
+{
+  "jpeg_cases_passed": [
+    "single",
+    "multipart",
+    "multiple-stores",
+    "extended",
+    "uppercase",
+    "progressive",
+    "between-scans",
+    "interleaved",
+    "no-credentials",
+    "other-jumbf",
+    "truncated",
+    "bad-length",
+    "invalid-signature",
+    "bad-sequence"
+  ],
+  "pixel_decode_comparisons_passed": 8,
+  "jpeg_noncredential_bytes_identical": true,
+  "video_regression_passed": true,
+  "fixture_note": "Generated baseline/progressive JPEG images with C2PA-shaped JPEG XT/JUMBF segments; not a signed-manifest validation."
+}
